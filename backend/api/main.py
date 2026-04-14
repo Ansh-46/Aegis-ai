@@ -20,7 +20,6 @@ from backend.api.websocket_manager import manager
 # Create database tables
 models.Base.metadata.create_all(bind=engine)
 
-# ─── App Init ────────────────────────────────────────────────────────────────
 app = FastAPI(
     title="Aegis AI — Cybersecurity Intelligence API",
     description="AI-powered threat detection: phishing URLs, scam emails, and user behavior anomalies.",
@@ -29,7 +28,6 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# ─── CORS ────────────────────────────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],        # In production, restrict to your frontend domain
@@ -38,7 +36,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ─── Routers ─────────────────────────────────────────────────────────────────
 app.include_router(url_checker.router,       prefix="/api", tags=["URL Checker"])
 app.include_router(email_classifier.router,  prefix="/api", tags=["Email Classifier"])
 app.include_router(behavior.router,          prefix="/api", tags=["Behavior Monitor"])
@@ -47,7 +44,6 @@ app.include_router(auth.router,              prefix="/api", tags=["Auth"])
 app.include_router(scan_history.router,      prefix="/api", tags=["Scan History"])
 
 
-# ─── Health Check ────────────────────────────────────────────────────────────
 @app.get("/", tags=["Health"])
 def root():
     return {

@@ -18,7 +18,6 @@ import jwt
 router = APIRouter()
 security = HTTPBearer(auto_error=False)
 
-# ─── Config ───────────────────────────────────────────────────────────────────
 SECRET_KEY  = os.getenv("AEGIS_SECRET_KEY", "aegis-super-secret-jwt-key-2025")
 ALGORITHM   = "HS256"
 TOKEN_EXP_H = 8  # hours
@@ -27,7 +26,6 @@ ADMIN_USER = os.getenv("AEGIS_ADMIN_USER", "admin")
 ADMIN_PASS = os.getenv("AEGIS_ADMIN_PASS", "aegis2025")
 
 
-# ─── Schemas ──────────────────────────────────────────────────────────────────
 class LoginRequest(BaseModel):
     username: str
     password: str
@@ -45,7 +43,6 @@ class VerifyResponse(BaseModel):
     username: str | None = None
 
 
-# ─── Helpers ──────────────────────────────────────────────────────────────────
 def _create_token(username: str) -> str:
     payload = {
         "sub": username,
@@ -64,7 +61,6 @@ def _decode_token(token: str) -> dict | None:
         return None
 
 
-# ─── Dependency: require valid JWT ────────────────────────────────────────────
 def require_auth(credentials: HTTPAuthorizationCredentials = Depends(security)):
     if credentials is None:
         raise HTTPException(status_code=401, detail="Authentication required")
@@ -74,7 +70,6 @@ def require_auth(credentials: HTTPAuthorizationCredentials = Depends(security)):
     return payload["sub"]
 
 
-# ─── Endpoints ────────────────────────────────────────────────────────────────
 @router.post("/auth/login", response_model=TokenResponse)
 def login(req: LoginRequest):
     if req.username != ADMIN_USER or req.password != ADMIN_PASS:

@@ -14,7 +14,6 @@ from sklearn.pipeline import Pipeline
 random.seed(42)
 np.random.seed(42)
 
-# ─── Feature Schema ───────────────────────────────────────────────────────────
 # [login_hour, session_duration_min, failed_attempts, requests_per_min,
 #  download_mb, unique_ips, typing_speed_wpm, mouse_movement_score,
 #  night_activity_ratio, country_change]
@@ -97,7 +96,6 @@ def make_anomalous_behavior():
         ]
 
 
-# ─── Build Dataset ────────────────────────────────────────────────────────────
 print("[*] Generating synthetic behavior dataset...")
 n_normal = 1800
 n_anomaly = 200
@@ -108,7 +106,6 @@ X_anomaly = np.array([make_anomalous_behavior() for _ in range(n_anomaly)])
 # Isolation Forest trains on normal data only (unsupervised)
 X_train = X_normal
 
-# ─── Build Pipeline ───────────────────────────────────────────────────────────
 print("[*] Training Isolation Forest anomaly detector...")
 pipeline = Pipeline([
     ("scaler", StandardScaler()),
@@ -121,7 +118,6 @@ pipeline = Pipeline([
 ])
 pipeline.fit(X_train)
 
-# ─── Validate ─────────────────────────────────────────────────────────────────
 from sklearn.metrics import classification_report
 X_eval = np.vstack([X_normal[:200], X_anomaly])
 y_eval = np.array([1] * 200 + [-1] * n_anomaly)
@@ -130,7 +126,6 @@ print("\n[*] Anomaly Detection Validation:")
 print(f"  Normal correctly identified: {(y_pred[:200] == 1).sum()} / 200")
 print(f"  Anomalous correctly flagged: {(y_pred[200:] == -1).sum()} / {n_anomaly}")
 
-# ─── Save ─────────────────────────────────────────────────────────────────────
 os.makedirs("backend/models", exist_ok=True)
 joblib.dump(pipeline, "backend/models/behavior_model.joblib")
 print("[OK] Model saved to backend/models/behavior_model.joblib")

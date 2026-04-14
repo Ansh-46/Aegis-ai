@@ -11,7 +11,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
-# ─── Synthetic Email Corpus ───────────────────────────────────────────────────
 PHISHING_EMAILS = [
     "Dear Customer, Your account has been suspended. Click here immediately to verify your identity and restore access. This is urgent!",
     "Congratulations! You have won a $1,000 Amazon gift card. Click the link below to claim your prize. Act now before it expires!",
@@ -68,7 +67,6 @@ HAM_EMAILS = [
     "Hi there, I'm reaching out because we worked together at the DevConf. Would love to reconnect and discuss a potential collaboration.",
 ]
 
-# ─── Build dataset ────────────────────────────────────────────────────────────
 print("[*] Preparing email training corpus...")
 texts = PHISHING_EMAILS + HAM_EMAILS
 labels = [1] * len(PHISHING_EMAILS) + [0] * len(HAM_EMAILS)  # 1=phishing, 0=safe
@@ -89,7 +87,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     augmented_texts, augmented_labels, test_size=0.2, random_state=42, stratify=augmented_labels
 )
 
-# ─── Build Pipeline ───────────────────────────────────────────────────────────
 print("[*] Training TF-IDF + Logistic Regression pipeline...")
 pipeline = Pipeline([
     ("tfidf", TfidfVectorizer(
@@ -107,12 +104,10 @@ pipeline = Pipeline([
 ])
 pipeline.fit(X_train, y_train)
 
-# ─── Evaluate ─────────────────────────────────────────────────────────────────
 y_pred = pipeline.predict(X_test)
 print("\n[*] Classification Report:")
 print(classification_report(y_test, y_pred, target_names=["Safe", "Phishing"]))
 
-# ─── Save ────────────────────────────────────────────────────────────────────
 os.makedirs("backend/models", exist_ok=True)
 joblib.dump(pipeline, "backend/models/email_model.joblib")
 print("[OK] Model saved to backend/models/email_model.joblib")

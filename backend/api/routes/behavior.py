@@ -22,7 +22,6 @@ from backend.api.websocket_manager import manager
 
 router = APIRouter()
 
-# ─── Load Model ───────────────────────────────────────────────────────────────
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "models", "behavior_model.joblib")
 try:
     _pipeline = joblib.load(MODEL_PATH)
@@ -31,7 +30,6 @@ except FileNotFoundError:
     print("⚠️  Behavior model not found. Run backend/train/train_behavior_model.py first.")
 
 
-# ─── Schemas ──────────────────────────────────────────────────────────────────
 class BehaviorRequest(BaseModel):
     login_hour: int = Field(..., ge=0, le=23, description="Hour of login (0-23)")
     session_duration_min: float = Field(..., ge=0, description="Session length in minutes")
@@ -53,7 +51,6 @@ class BehaviorResponse(BaseModel):
     flags: list[str]
 
 
-# ─── Explanation Generator ────────────────────────────────────────────────────
 def generate_behavior_explanation(req: BehaviorRequest, anomaly: bool) -> tuple[list[str], list[str]]:
     explanations = []
     flags = []
@@ -134,7 +131,6 @@ def generate_behavior_explanation(req: BehaviorRequest, anomaly: bool) -> tuple[
     return explanations, flags
 
 
-# ─── Endpoint ─────────────────────────────────────────────────────────────────
 @router.post("/check-behavior", response_model=BehaviorResponse)
 def check_behavior(req: BehaviorRequest, db: Session = Depends(get_db)):
     if _pipeline is None:

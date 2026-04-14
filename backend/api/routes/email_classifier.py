@@ -25,7 +25,6 @@ from backend.feature_extractors.email_features import (
 
 router = APIRouter()
 
-# ─── Load Model ───────────────────────────────────────────────────────────────
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "models", "email_model.joblib")
 try:
     _pipeline = joblib.load(MODEL_PATH)
@@ -34,7 +33,6 @@ except FileNotFoundError:
     print("⚠️  Email model not found. Run backend/train/train_email_model.py first.")
 
 
-# ─── Schemas ──────────────────────────────────────────────────────────────────
 class EmailRequest(BaseModel):
     text: str
 
@@ -46,7 +44,6 @@ class EmailResponse(BaseModel):
     word_count: int
 
 
-# ─── Endpoint ─────────────────────────────────────────────────────────────────
 @router.post("/check-email", response_model=EmailResponse)
 def check_email(req: EmailRequest, db: Session = Depends(get_db)):
     text = req.text.strip()

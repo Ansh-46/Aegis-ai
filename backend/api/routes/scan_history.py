@@ -24,7 +24,6 @@ from backend.db.models import ScanEventDB
 router = APIRouter()
 
 
-# ─── Schemas ──────────────────────────────────────────────────────────────────
 class ScanRecord(BaseModel):
     id: int
     scan_type: str
@@ -43,7 +42,6 @@ class HistoryResponse(BaseModel):
     items: list[ScanRecord]
 
 
-# ─── Endpoints ────────────────────────────────────────────────────────────────
 @router.get("/history", response_model=HistoryResponse)
 def get_history(
     db: Session = Depends(get_db),

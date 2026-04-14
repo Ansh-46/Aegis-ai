@@ -27,7 +27,6 @@ from backend.feature_extractors.url_features import (
 
 router = APIRouter()
 
-# ─── Load Model (once at startup) ────────────────────────────────────────────
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "models", "url_model.joblib")
 try:
     _model = joblib.load(MODEL_PATH)
@@ -36,7 +35,6 @@ except FileNotFoundError:
     print("⚠️  URL model not found. Run backend/train/train_url_model.py first.")
 
 
-# ─── Request / Response Schemas ──────────────────────────────────────────────
 class URLRequest(BaseModel):
     url: str
 
@@ -50,7 +48,6 @@ class URLResponse(BaseModel):
     vt_intel: dict       # VirusTotal OSINT data (or fallback if unavailable)
 
 
-# ─── Endpoint ────────────────────────────────────────────────────────────────
 @router.post("/check-url", response_model=URLResponse)
 def check_url(req: URLRequest, db: Session = Depends(get_db)):
     url = req.url.strip()

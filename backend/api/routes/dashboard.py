@@ -14,7 +14,6 @@ from backend.db.models import ScanEventDB
 
 router = APIRouter()
 
-# ─── Schemas ─────────────────────────────────────────────────────────────────
 class ThreatStat(BaseModel):
     label: str
     count: int
@@ -38,7 +37,6 @@ class DashboardStats(BaseModel):
     recent_scans: list[ScanEvent]
     daily_scan_data: list[dict]
 
-# ─── Endpoint ─────────────────────────────────────────────────────────────────
 @router.get("/dashboard/stats", response_model=DashboardStats)
 def get_dashboard_stats(db: Session = Depends(get_db)):
     total_scans = db.query(ScanEventDB).count()

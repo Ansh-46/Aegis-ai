@@ -1,6 +1,6 @@
-# 🛡️ Aegis AI — Personal Cybersecurity Intelligence System
+# Aegis - Cybersecurity Intelligence System
 
-**AI-powered real-time threat detection**: phishing URL analysis, email scam classification, and user behavior anomaly detection — with an AI Explanation Engine that tells you *why* something is dangerous.
+Real-time threat detection engine: phishing URL analysis, email scam classification, and user behavior anomaly detection. Includes a rule-based engine that explains why something was flagged.
 
 ---
 
@@ -8,10 +8,13 @@
 
 | Feature | Technology | Description |
 |---|---|---|
-| 🔗 URL Phishing Detector | Random Forest (16 features) | Classifies URLs as Safe / Suspicious / Malicious |
+| 🔗 URL Phishing Detector | Random Forest + VirusTotal API | Classifies URLs as Safe / Suspicious / Malicious and checks external threat intel |
 | 📧 Email Scam Classifier | TF-IDF + Logistic Regression | Detects phishing emails using NLP |
 | 🧑‍💻 Behavior Anomaly Detector | Isolation Forest | Flags unusual login/session patterns |
-| 🧠 AI Explanation Engine | Rule-based feature analysis | Explains *why* a threat was flagged |
+| 🧠 Threat Explainer | Rule-based feature analysis | Explains *why* a threat was flagged |
+| ⚡ Real-Time Alerts | FastAPI WebSockets | Streams instant notifications for critical detected threats |
+| 🛡️ Secure Admin Area | JWT Authentication | Encrypted token-based access control for the dashboard |
+| 🗄️ Scan History DB | SQLite + SQLAlchemy | Persistent logging of all security scans and anomalies |
 | 📊 Security Dashboard | React + Recharts | Full UI with charts, alerts, and scan history |
 
 ---
@@ -23,11 +26,18 @@ aegis/
 ├── backend/
 │   ├── api/
 │   │   ├── main.py                    # FastAPI app
+│   │   ├── virustotal.py              # External Threat Intel integration
+│   │   ├── websocket_manager.py       # Real-time WebSockets
 │   │   └── routes/
 │   │       ├── url_checker.py         # POST /api/check-url
 │   │       ├── email_classifier.py    # POST /api/check-email
 │   │       ├── behavior.py            # POST /api/check-behavior
-│   │       └── dashboard.py           # GET  /api/dashboard/stats
+│   │       ├── dashboard.py           # GET  /api/dashboard/stats
+│   │       ├── auth.py                # POST /api/auth/login
+│   │       └── scan_history.py        # GET  /api/history
+│   ├── db/
+│   │   ├── database.py                # SQLite config
+│   │   └── models.py                  # SQLAlchemy schemas
 │   ├── feature_extractors/
 │   │   ├── url_features.py            # 16-feature URL extractor
 │   │   └── email_features.py          # NLP email preprocessor
@@ -48,8 +58,11 @@ aegis/
     │   │   ├── Dashboard.jsx
     │   │   ├── URLChecker.jsx
     │   │   ├── EmailChecker.jsx
-    │   │   └── BehaviorMonitor.jsx
-    │   ├── api/client.js
+    │   │   ├── BehaviorMonitor.jsx
+    │   │   └── Login.jsx
+    │   ├── api/
+    │   │   ├── client.js
+    │   │   └── WebSocketProvider.jsx
     │   ├── App.jsx
     │   └── index.css
     └── package.json
@@ -92,11 +105,12 @@ Frontend runs at: **http://localhost:5173**
 
 ---
 
-## 🧠 ML Models
+## 🧠 ML Models & Integrations
 
 ### URL Phishing Detector
 - **Algorithm**: Random Forest (200 trees)
 - **Features** (16): URL length, digit ratio, special char count, HTTPS, subdomain count, path depth, suspicious TLD, IP in URL, URL shortener, hyphen count, @ symbol, brand keywords, encoded chars, query params, domain entropy
+- **Threat Intel**: VirusTotal API for external reputation scoring
 - **Classes**: Safe (0), Suspicious (1), Malicious (2)
 
 ### Email Scam Classifier
@@ -117,6 +131,9 @@ Frontend runs at: **http://localhost:5173**
 | `POST` | `/api/check-email` | Classify email as phishing or safe |
 | `POST` | `/api/check-behavior` | Detect behavioral anomalies |
 | `GET`  | `/api/dashboard/stats` | Get dashboard statistics |
+| `GET`  | `/api/history` | Retrieve paginated scan history |
+| `POST` | `/api/auth/login` | Authenticate and retrieve JWT |
+| `WS`   | `/api/ws/alerts` | WebSockets stream for real-time alerts |
 | `GET`  | `/docs` | Swagger UI (interactive API docs) |
 
 ---
@@ -136,7 +153,8 @@ curl -X POST http://localhost:8000/api/check-url \
 #   "explanation": [
 #     "No HTTPS detected",
 #     "Uses a high-risk top-level domain (.xyz)",
-#     "Contains brand spoofing keyword (paypa1)"
+#     "Contains brand spoofing keyword (paypa1)",
+#     "Flagged by VirusTotal threat intelligence"
 #   ],
 #   "features": { ... }
 # }
@@ -146,11 +164,6 @@ curl -X POST http://localhost:8000/api/check-url \
 
 ## 🎨 Tech Stack
 
-- **Backend**: Python 3.11+, FastAPI, Uvicorn, scikit-learn, NumPy, joblib
+- **Backend**: Python 3.11+, FastAPI, Uvicorn, scikit-learn, NumPy, joblib, SQLAlchemy, JWT, WebSockets
 - **Frontend**: React 18, Vite, Recharts, Lucide React, React Router v6
-- **ML**: Random Forest, Isolation Forest, TF-IDF + Logistic Regression
-- **Theme**: Dark cyberpunk — deep navy + electric blue + neon green
-
----
-
-*Built as part of the Aegis AI Cybersecurity Intelligence System project.*
+- **ML & APIs**: Random Forest, Isolation Forest, TF-IDF + Logistic Regression, VirusTotal API
