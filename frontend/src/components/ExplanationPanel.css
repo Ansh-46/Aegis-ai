@@ -1,0 +1,61 @@
+.explanation-panel {
+  border: 1px solid color-mix(in srgb, var(--ep-accent) 30%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ep-accent) 5%, transparent);
+  overflow: hidden;
+}
+
+.ep-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.ep-header:hover { background: rgba(255,255,255,0.03); }
+
+.ep-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.ep-count {
+  background: color-mix(in srgb, var(--ep-accent) 20%, transparent);
+  color: var(--ep-accent);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.ep-list {
+  list-style: none;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.2);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid color-mix(in srgb, var(--ep-accent) 40%, transparent);
+  animation: fadeSlideIn 0.3s ease forwards;
+}

@@ -1,0 +1,71 @@
+.dashboard-page { animation: fadeSlideIn 0.3s ease; }
+
+.page-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.spin-icon { animation: spin 0.8s linear infinite; }
+
+/* Threat breakdown bars */
+.threat-breakdown { display: flex; flex-direction: column; gap: 18px; }
+
+.breakdown-row { display: flex; align-items: center; gap: 14px; }
+
+.breakdown-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.breakdown-label { font-size: 0.85rem; color: var(--text-secondary); }
+.breakdown-count  { font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; }
+
+.breakdown-bar-track {
+  flex: 1;
+  height: 7px;
+  background: rgba(0,212,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+.breakdown-pct {
+  width: 38px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Legend */
+.legend-row { display: flex; gap: 24px; flex-wrap: wrap; }
+
+.legend-item { display: flex; align-items: center; gap: 7px; }
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-range {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.legend-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}

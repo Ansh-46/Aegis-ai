@@ -1,0 +1,143 @@
+/* ─── VirusTotal Panel ────────────────────────────────────────── */
+
+.vt-panel { margin-top: 0; }
+
+.vt-unavailable { text-align: center; }
+
+.vt-unavail-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.vt-key-hint {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.vt-key-hint code {
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.vt-link-btn { margin-top: 6px; padding: 8px 18px; font-size: 0.82rem; }
+
+/* Verdict badge */
+.vt-verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border: 1px solid;
+  margin-left: auto;
+}
+
+/* Stats row */
+.vt-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+  .vt-stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+.vt-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vt-stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vt-stat-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* Bar */
+.vt-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vt-bar-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(0,212,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.vt-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.vt-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: right;
+}
+
+/* Meta row */
+.vt-meta-row {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.vt-meta-item {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.vt-meta-item strong { color: var(--text-primary); }
+
+/* Flagging engines */
+.vt-engines { margin-top: 4px; }
+
+.vt-engines-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.vt-engine-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
