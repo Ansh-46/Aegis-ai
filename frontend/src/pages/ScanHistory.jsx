@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   Clock, Filter, Search, Trash2, ChevronLeft, ChevronRight,
   Link, Mail, Activity, Shield, AlertTriangle, RotateCcw, X
@@ -11,6 +11,21 @@ import './ScanHistory.css'
 const TYPE_ICON = { URL: Link, Email: Mail, Behavior: Activity }
 const TYPES     = ['', 'URL', 'Email', 'Behavior']
 const LABELS    = ['', 'Safe', 'Suspicious', 'Malicious']
+
+/** Fetch scan history with explicit params (avoids stale-closure issues). */
+async function fetchHistory({ page, perPage, scanType, label, search, dateFrom, dateTo }) {
+  const params = new URLSearchParams({
+    page,
+    per_page: perPage,
+    scan_type: scanType,
+    label,
+    search,
+    date_from: dateFrom,
+    date_to:   dateTo,
+  })
+  const { data } = await client.get(`/api/history?${params}`)
+  return data
+}
 
 export default function ScanHistory() {
   const { latestScan } = useWebSocket()
@@ -33,52 +48,69 @@ export default function ScanHistory() {
 
   const [deleting, setDeleting] = useState(null)
 
-  const load = useCallback(async (p = page) => {
+  // Keep a ref of the latest filter values so the load function can always
+  // access the current values without being re-created on every state change.
+  const filtersRef = useRef({ search, scanType, label, dateFrom, dateTo })
+  useEffect(() => {
+    filtersRef.current = { search, scanType, label, dateFrom, dateTo }
+  }, [search, scanType, label, dateFrom, dateTo])
+
+  const load = useCallback(async (p = 1, overrideFilters = null) => {
     setLoading(true)
     setError(null)
+    const f = overrideFilters ?? filtersRef.current
     try {
-      const params = new URLSearchParams({
+      const d = await fetchHistory({
         page: p,
-        per_page: PER_PAGE,
-        scan_type: scanType,
-        label,
-        search,
-        date_from: dateFrom,
-        date_to:   dateTo,
+        perPage: PER_PAGE,
+        scanType: f.scanType,
+        label:    f.label,
+        search:   f.search,
+        dateFrom: f.dateFrom,
+        dateTo:   f.dateTo,
       })
-      const { data: d } = await client.get(`/api/history?${params}`)
       setData(d)
+      setPage(p)
     } catch {
       setError('Could not load history. Make sure the backend is running.')
     } finally {
       setLoading(false)
     }
-  }, [page, scanType, label, search, dateFrom, dateTo])
+  }, [])  // stable — parameters are passed explicitly
 
-  useEffect(() => { load() }, [load])
-  useEffect(() => { if (latestScan) load() }, [latestScan])
+  // Initial load
+  useEffect(() => { load(1) }, [load])
+
+  // Auto-refresh when a new scan comes in via WebSocket
+  useEffect(() => { if (latestScan) load(page) }, [latestScan])
 
   const applyFilters = (e) => {
     e?.preventDefault()
-    setPage(1)
     load(1)
   }
 
   const resetFilters = () => {
-    setSearch('') ; setScanType('') ; setLabel('')
-    setDateFrom('') ; setDateTo('') ; setPage(1)
+    const cleared = { search: '', scanType: '', label: '', dateFrom: '', dateTo: '' }
+    setSearch('')
+    setScanType('')
+    setLabel('')
+    setDateFrom('')
+    setDateTo('')
+    setPage(1)
+    // Load immediately with cleared values — don't wait for state to flush
+    load(1, cleared)
   }
 
   const handleDelete = async (id) => {
     setDeleting(id)
     try {
       await client.delete(`/api/history/${id}`)
-      load()
+      load(page)
     } catch { /* ignore */ }
     finally { setDeleting(null) }
   }
 
-  const changePage = (p) => { setPage(p) ; load(p) }
+  const changePage = (p) => load(p)
 
   const hasFilters = search || scanType || label || dateFrom || dateTo
 

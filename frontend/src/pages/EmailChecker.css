@@ -1,0 +1,106 @@
+/* EmailChecker Page Styles */
+
+.email-checker-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.email-input-section {
+  background: linear-gradient(135deg, rgba(0, 255, 200, 0.05), rgba(255, 0, 150, 0.05));
+  border: 1px solid var(--accent-cyan);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.email-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 1rem;
+  background: #0a0e1a;
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.email-textarea:focus {
+  outline: none;
+  border-color: var(--accent-magenta);
+  box-shadow: 0 0 12px rgba(255, 0, 150, 0.2);
+}
+
+.email-char-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.email-char-count.warning {
+  color: var(--accent-yellow);
+}
+
+.email-char-count.error {
+  color: var(--accent-red);
+}
+
+.email-submit-btn {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  border: none;
+  color: #000;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.email-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 255, 200, 0.3);
+}
+
+.email-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.email-result-section {
+  margin-top: 2rem;
+}
+
+.email-loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--accent-cyan);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .email-checker-container {
+    padding: 1rem;
+  }
+
+  .email-input-section {
+    padding: 1rem;
+  }
+
+  .email-textarea {
+    min-height: 150px;
+    font-size: 0.9rem;
+  }
+
+  .email-submit-btn {
+    width: 100%;
+  }
+}

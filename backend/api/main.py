@@ -49,13 +49,14 @@ def root():
     return {
         "status": "online",
         "system": "Aegis AI — Cybersecurity Intelligence System",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "endpoints": [
             "POST /api/check-url",
             "POST /api/check-email",
             "POST /api/check-behavior",
             "GET  /api/dashboard/stats",
             "GET  /api/history",
+            "DELETE /api/history/{id}",
             "POST /api/auth/login",
             "GET  /api/auth/verify",
             "WS   /api/ws/alerts",

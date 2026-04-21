@@ -4,6 +4,7 @@ import ThreatBadge from '../components/ThreatBadge'
 import ScoreGauge from '../components/ScoreGauge'
 import ExplanationPanel from '../components/ExplanationPanel'
 import client from '../api/client'
+import './EmailChecker.css'
 
 const PHISHING_EXAMPLE = `Subject: URGENT: Your PayPal account has been suspended
 

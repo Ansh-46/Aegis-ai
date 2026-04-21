@@ -1,4 +1,4 @@
-# Python
+# ── Python ───────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,20 +21,30 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
+# ── Virtual Environments ─────────────────────────────────────
 venv/
+.venv/
 ENV/
 
-# OS Files
+# ── OS Files ─────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Node / Frontend
+# ── Editor / IDE ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Node / Frontend ──────────────────────────────────────────
 node_modules/
-dist/
-dist-ssr/
+frontend/dist/
+frontend/dist-ssr/
 .npm
 .nvmrc
+
+# ── Environment Variables ─────────────────────────────────────
 .env
 .env.*
 .env.local
@@ -42,11 +52,14 @@ dist-ssr/
 .env.test.local
 .env.production.local
 
-# Database
+# ── Database (local dev only) ─────────────────────────────────
 *.db
 *.sqlite3
+# aegis.db is intentionally ignored so the DB is not committed to git.
+# To start fresh, delete aegis.db and restart the backend.
 
-# Models
-# Depending on requirements, we might not want to ignore these if we want to submit them, but usually they are ignored.
-# For a school/personal project submission, we might want to keep the models if they aren't huge, which they aren't (~5MB max).
+# ── ML Models ────────────────────────────────────────────────
+# Uncomment the line below to exclude trained model files from git.
+# Model files are ~1–5 MB each. They can be re-trained with the
+# train_*.py scripts, so they are typically not committed.
 # *.joblib

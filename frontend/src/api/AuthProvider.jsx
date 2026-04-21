@@ -8,11 +8,34 @@ import client from './client'
 
 const AuthContext = createContext(null)
 
+/** Decode a JWT payload and check if it has expired (client-side fast-path). */
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]))
+    return payload.exp * 1000 < Date.now()
+  } catch {
+    return true   // treat malformed token as expired
+  }
+}
+
+/** Read stored credentials and clear them if the token is already expired. */
+function getInitialAuth() {
+  const token = localStorage.getItem('aegis_token')
+  const user  = localStorage.getItem('aegis_user')
+  if (token && isTokenExpired(token)) {
+    localStorage.removeItem('aegis_token')
+    localStorage.removeItem('aegis_user')
+    return { token: null, user: null }
+  }
+  return { token, user }
+}
+
 export function AuthProvider({ children }) {
-  const [token, setToken]   = useState(() => localStorage.getItem('aegis_token') || null)
-  const [user,  setUser]    = useState(() => localStorage.getItem('aegis_user')  || null)
+  const init = getInitialAuth()
+  const [token, setToken]     = useState(init.token)
+  const [user,  setUser]      = useState(init.user)
   const [loading, setLoading] = useState(false)
-  const [error, setError]     = useState(null)
+  const [error,   setError]   = useState(null)
 
   // Attach token to every request when it changes
   useEffect(() => {

@@ -1,7 +1,12 @@
+"""
+WebSocket Connection Manager — Aegis AI Backend
+Manages all active WebSocket connections and broadcasts scan events.
+"""
 from fastapi import WebSocket
 from typing import List
 import json
 import asyncio
+
 
 class ConnectionManager:
     def __init__(self):
@@ -16,20 +21,25 @@ class ConnectionManager:
             self.active_connections.remove(websocket)
 
     async def broadcast_scan(self, message: dict):
+        """Broadcast to all clients; silently remove dead connections."""
+        dead = []
         for connection in self.active_connections:
             try:
                 await connection.send_text(json.dumps(message))
             except Exception:
-                # If a client disconnects unexpectedly
-                pass
-                
+                dead.append(connection)
+        # Clean up dead connections
+        for conn in dead:
+            self.disconnect(conn)
+
     def broadcast_sync(self, message: dict):
-        """Helper to fire-and-forget an async broadcast from synchronous route handlers."""
+        """Fire-and-forget broadcast from synchronous route handlers."""
         try:
             loop = asyncio.get_running_loop()
             loop.create_task(self.broadcast_scan(message))
         except RuntimeError:
-            # Event loop not found, ignore
+            # No running event loop (e.g. during testing)
             pass
+
 
 manager = ConnectionManager()
